@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pulse Calculator</title>
+    <link rel="stylesheet" href="../src/styles.css">
+</head>
+<body>
+    <div class="aurora aurora-left" aria-hidden="true"></div>
+    <div class="aurora aurora-right" aria-hidden="true"></div>
+
+    <div class="music-dock" aria-label="Background music controls">
+        <button id="mute-toggle" class="mute-toggle" type="button" aria-label="Play music" title="Play music">
+            <span id="mute-icon" aria-hidden="true">&#x25B6;</span>
+        </button>
+        <span id="music-chip" class="music-chip" aria-live="polite">
+            <span class="music-disc" aria-hidden="true"></span>
+            <span class="music-chip-text">Now Playing: NeoCalc Track</span>
+        </span>
+    </div>
+
+    <main class="app-shell">
+        <aside class="manual-panel" aria-label="NeoCalc quick manual">
+            <h2 class="manual-title">NeoCalc Quick Manual</h2>
+
+            <div class="theme-switcher" aria-label="Theme presets">
+                <div class="manual-subtitle">Themes</div>
+                <div class="theme-buttons">
+                    <button class="theme-btn" data-theme="cyan" type="button">Cyan Neon</button>
+                    <button class="theme-btn" data-theme="amber" type="button">Amber Retro</button>
+                    <button class="theme-btn" data-theme="red" type="button">Red Alert</button>
+                </div>
+            </div>
+
+            <div class="manual-block">
+                <div class="manual-subtitle">Shortcuts</div>
+                <ul class="manual-list">
+                    <li><strong>S</strong> = sin, <strong>C</strong> = cos, <strong>T</strong> = tan, <strong>L</strong> = log</li>
+                    <li><strong>Enter</strong> = equals, <strong>Esc</strong> = clear, <strong>Backspace</strong> = delete</li>
+                    <li><strong>+ - * /</strong> operators, <strong>.</strong> decimal</li>
+                </ul>
+            </div>
+
+            <div class="manual-block">
+                <div class="manual-subtitle">Basics</div>
+                <ul class="manual-list">
+                    <li>Use <strong>DEG/RAD</strong> before trig operations.</li>
+                    <li><strong>MC MR MS M+ M-</strong> are memory controls.</li>
+                    <li>History entries are clickable to reuse results.</li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="calculator-area">
+            <h1 class="welcome-title">Welcome to NeoCalc!</h1>
+            <section class="calculator-stack" aria-label="Neon calculator">
+            <aside class="scientific-panel collapsed" id="scientific-panel" aria-label="Scientific operations tray">
+                <div class="scientific-grid">
+                    <button class="key key-sci" data-scientific="sin">sin</button>
+                    <button class="key key-sci" data-scientific="cos">cos</button>
+                    <button class="key key-sci" data-scientific="tan">tan</button>
+                    <button class="key key-sci" data-scientific="sqrt">&radic;x</button>
+
+                    <button class="key key-sci" data-scientific="log">log</button>
+                    <button class="key key-sci" data-scientific="ln">ln</button>
+                    <button class="key key-sci" data-scientific="square">x&sup2;</button>
+                    <button class="key key-sci" data-scientific="reciprocal">1/x</button>
+
+                    <button class="key key-sci" data-scientific="pi">&pi;</button>
+                    <button class="key key-sci" data-scientific="e">e</button>
+                    <button class="key key-sci" data-scientific="factorial">x!</button>
+                    <button class="key key-sci" data-scientific="power">x^y</button>
+                </div>
+            </aside>
+
+            <section class="calculator-front">
+                <header class="display-frame">
+                    <div class="display-topline">
+                        <div class="angle-indicator" id="angle-indicator">DEG</div>
+                        <div class="display-history" id="display-history">Ready</div>
+                    </div>
+                    <div class="display-value" id="display-value">0</div>
+                </header>
+
+                <div class="deck-controls">
+                    <button class="key key-toggle" id="toggle-scientific" aria-expanded="false">Slide Scientific</button>
+                    <button class="key key-angle" id="toggle-angle" data-angle-mode="deg">DEG</button>
+                </div>
+
+                <div class="memory-row" id="memory-row">
+                    <button class="key key-memory" data-action="memory-clear">MC</button>
+                    <button class="key key-memory" data-action="memory-recall">MR</button>
+                    <button class="key key-memory" data-action="memory-store">MS</button>
+                    <button class="key key-memory" data-action="memory-add">M+</button>
+                    <button class="key key-memory" data-action="memory-subtract">M-</button>
+                </div>
+
+                <div class="keypad" id="keypad">
+                    <button class="key key-meta" data-action="clear">AC</button>
+                    <button class="key key-meta" data-action="delete">DEL</button>
+                    <button class="key key-meta" data-action="percent">%</button>
+                    <button class="key key-op" data-action="operator" data-value="/">&divide;</button>
+
+                    <button class="key" data-digit="7">7</button>
+                    <button class="key" data-digit="8">8</button>
+                    <button class="key" data-digit="9">9</button>
+                    <button class="key key-op" data-action="operator" data-value="*">&times;</button>
+
+                    <button class="key" data-digit="4">4</button>
+                    <button class="key" data-digit="5">5</button>
+                    <button class="key" data-digit="6">6</button>
+                    <button class="key key-op" data-action="operator" data-value="-">&minus;</button>
+
+                    <button class="key" data-digit="1">1</button>
+                    <button class="key" data-digit="2">2</button>
+                    <button class="key" data-digit="3">3</button>
+                    <button class="key key-op" data-action="operator" data-value="+">+</button>
+
+                    <button class="key key-meta" data-action="toggle-sign">&plusmn;</button>
+                    <button class="key" data-digit="0">0</button>
+                    <button class="key" data-action="decimal">.</button>
+                    <button class="key key-equals" data-action="equals">=</button>
+                </div>
+
+                <section class="expression-history-panel" aria-label="Expression history">
+                    <div class="expression-history-header">
+                        <div class="expression-history-title">History</div>
+                        <button class="history-clear-btn" id="history-clear-btn" type="button">Clear</button>
+                    </div>
+                    <ul id="expression-history-list" class="expression-history-list"></ul>
+                </section>
+            </section>
+            </section>
+        </section>
+    </main>
+
+    <div id="error-popup" class="error-popup" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="error-popup-icon">&#x1F620;</div>
+        <div class="error-popup-message" id="error-popup-message">How dare you divide by 0 &gt;:(</div>
+    </div>
+
+    <iframe
+        id="yt-music-embed"
+        class="yt-music-embed"
+        title="NeoCalc Background Music"
+        src=""
+        allow="autoplay; encrypted-media"
+        referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+
+    <script type="module" src="../src/app.js"></script>
+</body>
+</html>
